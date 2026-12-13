@@ -1,0 +1,151 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{The Turán extremal constant of the regular octagon}
+\author{Ronak Patel (Avon Labs)}
+\date{December 13, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}For the regular octagon of inradius one, we certify the upper bound $0.834603207540$ by correcting the moments of a positive measure on the torus. We also construct a compact exterior witness and show that square tent liftings on grids $2\le N\le41$ fall strictly below the half-body autocorrelation. The exact extremal value remains open.\end{abstract}
+\section{The extremal problem}
+
+Let $s=\sqrt2-1$ and $K=\Omega_8=\{(x,y):\max(|x|,|y|)\le1,\ |x|+|y|\le\sqrt2\}$.
+Its eight sides have length $2s$ and distance one from the center, hence area $8s$.
+Write $T=\mathcal{T}(\Omega_8)$ for the supremum of $\int f$ over continuous positive-definite functions on the plane supported in $K$ with $f(0)=1$. Positive definiteness means that every matrix $[f(x_i-x_j)]$ is positive semidefinite. Use
+$\widehat f(\xi)=\int f(x)e^{-2\pi i x\cdot\xi}\,dx$.
+By Bochner's theorem and uniqueness of the distributional Fourier transform, $\widehat f$ is a nonnegative density of total mass one. In particular $|f|\le1$. Taking the real part preserves the integral and feasibility. Continuity forces zero boundary values. Requiring compact support in the open interior gives the same supremum by dilation from below.
+
+\textbf{Theorem 1.} With $B=0.834603208$ and $C=0.834603207540$,
+\begin{equation}2s\le T\le C < B < \sqrt2-\tfrac12,\qquad
+1\le\tau(\Omega_8)=T/(2s)\le B(\sqrt2+1)/2 < 1.007456.\end{equation}
+For every integer $2\le N\le 41$, the square tent lifting described below has integral at most $0.8284<2s$, even with arbitrary Gram index sets and cancellation outside the prescribed support. This restriction concerns only those liftings. It does not decide whether $T=2s$.
+\section{The lower witness}
+
+Put $A=K/2$ and $\widetilde h(x)=\overline{h(-x)}$. Then $f=1_A*\widetilde{1_A}/|A|$ is continuous by continuity of translations in $L^2$, is supported in $A-A=K$, and has nonnegative transform $|\widehat{1_A}|^2/|A|$. Its value at zero is one and its integral is $|A|=2s$. In the certificate the eight triangles from the origin to the edges of $A$ give an indicator basis up to null sets. The rational matrix $J_8/8$ (all entries $1/8$) gives the convolution above after normalizing at zero. The polygon itself uses $\mathbb Q(\sqrt2)$. The independent check sums the oriented determinants of consecutive vertices of $2A$ and divides by eight.
+
+For $h$ supported in $A$, Cauchy–Schwarz gives $|\int h|^2\le |A|\|h\|_2^2$. Positive sums obey the same inequality. Enlarging a Gram basis and imposing cancellations removes that argument but furnishes no strict lower bound by itself.
+\section{Square tent liftings}
+
+For integers $m=(i,j)$ permit only
+\begin{equation}\max(|i|,|j|)+1\le N,\qquad (|i|+|j|+2)^2\le 2N^2 .\end{equation}
+These are exactly the worst vertex tests for $(m+[-1,1]^2)/N\subset K$.
+Let $a_0=1$, $a_{-m}=\overline{a_m}$, with zero coefficients outside this set, and
+$P(\theta)=\sum_m a_m e^{-2\pi i m\cdot\theta}$.
+Writing $\Lambda_N(x)=\prod_{\ell=1}^2(1-N|x_\ell|)_+$, the sum
+$f=\sum_m a_m\Lambda_N(\cdot-m/N)$ has the required support, value one at zero and integral $P(0)/N^2$. The one-dimensional hat is $N$ times the autocorrelation of the indicator of $[-1/(2N),1/(2N)]$. Thus
+\begin{equation}\widehat f(\xi)=N^{-2}P(\xi/N)\prod_{\ell=1}^2
+\left(\frac{\sin(\pi\xi_\ell/N)}{\pi\xi_\ell/N}\right)^2\end{equation}
+with removable singularities filled by one. The product is positive on a dense set. Consequently positive definiteness is equivalent to $P\ge0$ everywhere.
+
+\textbf{Gram representation.} For any finite Hermitian $Q\succeq0$ with positive trace, take $a_m=\sum_{u-v=m}Q_{uv}/\operatorname{tr}Q$. Evaluation on the vector with entries $e^{2\pi i u\cdot\theta}$ proves positivity. Only the sums outside support must vanish. As a check, the auxiliary rational example in lower.json uses $N=3$ and $Q=G\otimes G$ on $\{0,1,2,3\}^2$ with
+\begin{equation}G=\begin{pmatrix}8&1&4&0\\1&8&1&-4\\4&1&8&1\\0&-4&1&8\end{pmatrix}.\end{equation}
+It is positive definite by strict diagonal dominance and exact elimination. The upper diagonal sums are $32,3,0,0$, including cancellation of $4$ and $-4$. Its integral is $(38/32)^2/9=361/2304$. This example checks the mechanism only.
+\section{Sampling an admissible function}
+
+\textbf{Lemma 1.} For an unrestricted admissible $f$, set $a_m=f(m/N)$. The nonzero indices other than the origin are contained in
+\begin{equation}E_N=\{(i,j)\ne0:\max(|i|,|j|)<N,\ (|i|+|j|)^2<2N^2\}.\end{equation}
+The periodization $N^2\sum_{k\in\mathbb Z^2}\widehat f(N(\theta+k))$ converges in $L^1$ on the unit torus by nonnegativity and integrability. Its coefficients for the negative-exponential convention equal $a_m$ by inversion. Fourier uniqueness therefore identifies it almost everywhere with $P$. Dropping all but the central term and using continuity of both sides gives $P(\theta)\ge N^2\widehat f(N\theta)$ everywhere. In particular $\int f\le P(0)/N^2$. This avoids a pointwise summability assumption.
+
+For tent data replace $E_N$ by its eroded version in the preceding section, excluding zero. Now $P(0)/N^2$ is exactly the objective. In both cases $|a_m|\le1$ by integration against $P\ge0$ of mean one. Only signed coordinate permutations preserve the square grid in this argument. No 45-degree symmetry of the grid is assumed.
+\section{The finite dual calculation}
+
+Each row of a node file is three integers divided by $10^{14}$, giving $-1\le x\le y\le1$ and $w>0$. Let $\nu$ be a unit point mass at zero plus, for each row, mass $w$ uniformly averaged over signed permutations of $(\arccos x,\arccos y)/(2\pi)$ on the torus. Its real moment at $(i,j)$ is
+\begin{equation}r_{ij}=1+\tfrac12\sum w[T_i(x)T_j(y)+T_j(x)T_i(y)]\end{equation}
+where $T_i(\cos t)=\cos(it)$ and negative indices use absolute values. Set $M=1+\sum w$ and $L=\sum_{m\in E_N}|r_m|$. Then
+\begin{equation}P(0)\le\int P\,d\nu=M+\sum_{m\in E_N}a_m r_m\le M+L .\end{equation}
+Equivalently one can add the nonnegative Haar density $L-\sum_{m\in E_N}r_m e^{2\pi i m\cdot\theta}$ to $\nu$, killing every specified moment exactly. Denote the corrected measure by $\rho$. This proof needs no optimality or convergence of the search. It holds for the full frequency plane.
+
+The files n24.txt and n41.txt certify $(M+L)/N^2\le0.836752$ and $\le B$, respectively. The tent files certify the stated obstruction, including $0.805413$ for 12 and $0.804909$ for 24. At $N=2$ only the origin survives, giving $1/4$. At $N=1$ even the origin is excluded.
+\begin{table}[htbp]\centering\small\caption{Selected upper bounds rounded upward to twelve decimal places.}\begin{tabular}{rrrr}\toprule
+Class & $N$ & Nodes & Upper bound\\\midrule
+Unrestricted & 24 & 250 & 0.836751388082\\
+Unrestricted & 41 & 716 & 0.834603207540\\
+Square tent & 11 & 49 & 0.828292809905\\
+Square tent & 12 & 57 & 0.805412810053\\
+Square tent & 24 & 235 & 0.804908366894\\
+\bottomrule\end{tabular}\end{table}
+
+\textbf{Arithmetic verification.} The primary computation uses $D=10^{14}$ and $D^kT_k(X/D)$ with initial values $1,X$ and recurrence $u_{k+1}=2Xu_k-D^2u_{k-1}$. Orbit multiplicities are four on axes and diagonals, eight otherwise. The other computation generates the signed orbit explicitly and encloses $T_k$ in units of $10^{-32}$ using $T_{i+j}=2T_iT_j-T_{|i-j|}$ with $i,j$ as equal as possible. Since the subtracted term is exact, clipping the estimate to the cosine range and rounding down in the product gives error at most $2(e_i+e_j)+1$ units by the product inequality on $[-1,1]$. The same product inequality bounds the moment errors before absolute values. Both programs reject any bound exceeding its declared rational threshold.
+
+Table 1 gives $U=(M+L)/N^2\le C$ at $N=41$. Table 2 and the case $N=2$ give the tent obstruction. Together with the lower witness and $1/s=\sqrt2+1$, these inequalities prove Theorem 1.
+\section{Exterior duality and a compact witness}
+
+\textbf{Proposition 1.} For any real even $g\in L^1$ equal to one almost everywhere on $K$, inversion for $f$ and Fubini give
+\begin{equation}\int f=\int gf=\int\widehat g(\xi)\widehat f(\xi)\,d\xi\le\sup\widehat g.\end{equation}
+Use real even functions so that the supremum is ordered. In fact the infimum here equals $T$. To see this, work in real even $C_0$ on frequency space. For $c>T$ suppose the affine set of such transforms misses the open convex set $\{\phi:\sup\phi<c\}$. Separation gives a nonzero continuous functional bounded above on the open set and bounded below on the affine set. Since the open set admits subtraction of every nonnegative function with arbitrary positive multiplier, the functional is positive. By even symmetrization and Riesz representation it is integration against an even positive measure, normalized to mass one. The supremum on the open set is $c$ by increasing compact cutoffs. The functional annihilates all transforms of even integrable perturbations vanishing on $K$. Hence the inverse transform of the measure is a continuous positive-definite function equal to zero off $K$, normalized at zero. Pairing with the transform of $1_K$ gives integral at least $c$, a contradiction. No minimizer in $L^1$ is required.
+
+\textbf{Construction.} Here is also a concrete way to convert the finite certificate to this dual. Let $N=41$, $U=(M+L)/N^2$, $a=1+10^{-10}$, $h=a/N$, and
+\begin{equation}\mu=h^2\sum_{m\in\mathbb Z^2}\widehat\rho(m)\delta_{hm}.\end{equation}
+Its origin coefficient is $a^2 U$. Its Fourier transform is the positive superposition, integrated over $d\rho(\theta)$, of unit combs on $(\mathbb Z^2-\theta)/h$ by the Schwartz Poisson formula. In particular $\widehat\mu\ge\delta_0$. Every other nonzero spatial coefficient has octagonal norm at least $a$, since the moments on $E_N$ vanish. Here the norm is $\max(\|x\|_\infty,\|x\|_1/\sqrt2)$.
+
+Let $b=10^{-10}/4$, $\eta=b^{-2}\prod(1-|x_i|/b)_+$ and $k=\prod(1-|x_i|/R)_+$ for $R=10^{12}$. Define
+\begin{equation}g=k[1-(\mu-a^2U\delta_0)*\eta]+(1-k)1_K.\end{equation}
+It is integrable with compact support. Each translated tent in the bracket misses $K$ since $\sqrt2 b<a-1$. Thus $g=1$ on $K$. The measure $\widehat\eta\,\widehat\mu$ dominates $\delta_0$ because $\widehat\eta$ is a product of squared normalized sinc functions equal to one at zero. Convolution with $\widehat k\ge0$ preserves this domination. These products and convolutions are legitimate by absolute convergence: the shifted comb sums of $\widehat\eta$ are uniformly bounded by the separable inverse-square decay, so the product measure is finite. Also $\widehat{k\eta}\le1$ by its spatial integral and $(1-k)1_K$ has norm at most $8/R$. Hence globally
+\begin{equation}\widehat g\le a^2 U+8/R.\end{equation}
+Since $a^2 C+8/R<B$, this inequality controls every two-dimensional frequency box at once. The discrete argument gives the slightly stronger $U$ itself. As a separate tail check, at most $(4NR)^2$ translates meet the cutoff, each coefficient has absolute value $\le a^2 U<2$, and the directional variation of each $k\eta(\cdot-hm)$ along either coordinate, integrated transversally, is at most $2/b+1/R$. That of $k$ is $2R$. Integration by parts in the largest coordinate therefore gives
+\begin{equation}|\widehat g(\xi)|\le [2R+2(4NR)^2(2/b+1/R)]/(2\pi\|\xi\|_\infty)+8/R.\end{equation}
+The checks use $\|\xi\|_\infty\ge10^{50}$ and weaken $2\pi$ to one. A numerical interval subdivision is unnecessary because of the global sign argument. With these substitutions the tail bound is less than $1/2$.
+\section{Exact lattice comparison}
+
+A packing lattice of $A$ has no nonzero point in the interior of $K$. Put $d=\sqrt2-1/2$. The basis $(1,0),(1/2,d)$ works: on rows of height $\pm d$ the absolute horizontal coordinate is at least $1/2$, and higher rows have absolute height greater than one.
+
+Conversely suppose a packing lattice has determinant $D<d$. A shortest Euclidean vector $p$ has length $\ell\ge1$ and is primitive, hence extends to a basis by Bézout. Reducing the other vector's projection along $p$ to absolute length at most $\ell/2$ gives $D\ge\sqrt3\,\ell^2/2$. Thus $\ell^2<2d/\sqrt3<1.06$. Rotate by multiples of 45 degrees and reflect to put $p=(x,y)$ in the sector $0\le y\le sx$. Its octagonal norm is $x$, so $1\le x<1.03$ and $0\le y<1/4$.
+Choose the other basis vector $(u,v)$ with positive orientation and $0\le u<x$. Write $w=x-u$ and $t=v-y$. Then $D=wv+ut$, and $t=(D-wy)/x>0$ since $D\ge\sqrt3/2$ and $wy<1.03/4$. If $u\ge1$, then $w<0.03$ forces $t\ge1$ by exclusion of $(-w,t)$ from the interior. This implies $D\ge1$. Similarly $w\ge1$ forces $v\ge1$ and $D\ge1$.
+
+It remains that $u,w<1$. If both heights are at least one, $D\ge x$. If $v\ge1>t$, then $t+w\ge\sqrt2$ and
+\begin{equation}D\ge w(1-u)+\sqrt2 u\ge(1-u)^2+\sqrt2 u\ge d\end{equation}
+by completing the square. If $v<1$ then $t\le v<1$, so
+$D\ge\sqrt2 x-2uw\ge\sqrt2 x-x^2/2\ge d$ by monotonicity on $[1,1.03]$. This proves optimality among lattices.
+
+Thus $\delta_L=2s/d=4(\sqrt2-1)/(2\sqrt2-1)$ and $1/\delta_L=(3+\sqrt2)/4$. The classical planar translative packing theorem of Fejes Tóth identifies the translative and lattice optima for centrally symmetric convex disks. Only the lattice result is needed here. Periodizing $\widehat f$ on the dual lattice as above gives $\int f\le D$ because all noncentral samples of $f$ vanish. For a parallelogram or regular hexagon the half-body tiles by a lattice, so $D=|K|/4$ in the analogous notation and the ratio is one.
+\section{Disk normalization}
+
+For the Euclidean unit disk the value is $\pi/4$ and the ratio is one. Here is a derivation using one-dimensional polynomial factorization. Average $f$ over rotations. Let $F(t)=\widehat f(t,0)$, the one-dimensional transform of $p(x)=\int f(x,y)\,dy$. It is even, nonnegative and integrable by polar integration and continuity near zero. For integer $m\ge1$, periodize $F$ with period $m$. The resulting function equals almost everywhere the nonnegative trigonometric polynomial with coefficients $p(k/m)/m$, vanishing for $|k|\ge m$. The polynomials converge on compact real intervals to $F$ by Riemann sums.
+
+By Fejér–Riesz each polynomial is $|q_m|^2$ on the real line for a polynomial in $e^{2\pi i t/m}$ of degree at most $m$. Multiply $q_m$ by $e^{-\pi i t}$ so all frequencies lie in $[-1/2,1/2]$. Parseval gives squared coefficient norm $p(0)/m$, hence $|q_m(z)|\le\sqrt{2p(0)}e^{\pi|\Im z|}$. A normal family subsequence converges locally uniformly to an entire $q$ with $|q(t)|^2=F(t)$. Its even part $H$ satisfies $|H(t)|^2\le F(t)$ with equality at zero. The even power series makes $H(\sqrt{z_1^2+z_2^2})$ entire, bounded by $\sqrt{2p(0)}e^{\pi\|\Im z\|}$ since $|\Im\sqrt{z\cdot z}|\le\|\Im z\|$ by the triangle inequality. Its real restriction has squared $L^2$ norm at most $\int\widehat f=1$. The Paley–Wiener theorem and Plancherel therefore give an inverse transform supported in the radius-$1/2$ disk with norm at most one. Cauchy–Schwarz bounds the squared integral by $\pi/4$, and this squared integral is $F(0)$. The half-disk convolution gives equality. No eigenvalue factor enters.
+\section{Prior work and scope of the improvement}
+
+The problem is attributed to Turán and Stechkin. For the early record see Stechkin (1972), \emph{An extremal problem for trigonometric series with nonnegative coefficients}. We have not verified an exact 1970 formulation by Turán. Siegel's 1935 \emph{Über Gitterpunkte in konvexen Körpern und ein damit zusammenhängendes Extremalproblem} and Gorbachev's 2001 work on balls are historical context. Arestov and Berdysheva treated hexagons (2001) and a class of polytopes (2002). Kolountzakis and Révész give proofs for spectral convex bodies and balls in \href{https://eigen-space.org/ps/turan.pdf}{On a problem of Turán about positive definite functions} (2003), and develop group methods in \emph{Turán's extremal problem for positive definite functions on groups} (2006). For the packing comparison see \href{https://www.cambridge.org/core/journals/mathematika/article/abs/on-the-densest-packing-of-convex-discs/0E29664184A556FC7E2300462428A07D}{On the densest packing of convex discs}.
+
+Kolountzakis, Lev and Matolcsi, \href{https://arxiv.org/pdf/2510.10172}{The Turán and Delsarte problems and their duals} (2025), discuss the open regular octagon case and prove duality results. The Delsarte exterior sign constraint is a different problem. A Delsarte lower bound cannot be transferred to the present support problem.
+
+Two December 2026 archive manuscripts already report sub-packing upper bounds in this normalization. \href{https://airr.science/papers/ARR-2026-0K6KDFDE9G84ZSMN/}{Beating the Lattice-Packing Upper Bound} reports $9000657/10640962$. Lluis Eriksson's \href{https://airr.science/papers/ARR-2026-5NDWACFBKS97ES1R/versions/v1/}{Anisotropic Delsarte Separation} reports $0.83844881$ at $N=24$ in Table 1 and describes the rational Chebyshev residual method used here. Those external certificates have not been rerun. The present calculations use independently generated nodes and improve that reported number even at $N=24$. At $N=41$ both verifiers round the discrete bound upward to $0.834603207540$ at twelve decimal places. The slightly looser stated $B$ also covers the explicit compact exterior dual. The finite grid exclusion applies to all nonnegative trigonometric polynomials with the specified support, including those without an available sum-of-squares representation.
+\section{Verification and disclosure}
+
+The literature search located no verified strict lower improvement. This is neither an exhaustive priority search nor a proof that the lower endpoint is sharp. Neither verifier formalizes the analytic arguments. They check the finite arithmetic implications, including the compact witness estimates, using different algorithms. Both programs were developed within this project. External mathematical review remains outstanding.
+
+AI systems assisted the mathematical development, programming and manuscript preparation. A separate AI reviewer (Gemini 4 Neon High) examined the arguments, checked the arithmetic and reported no blocking issues. This internal review does not constitute independent human peer review.
+
+The certificate directory contains lower.json for the geometric and Gram data, n24.txt and n41.txt for unrestricted sampling, and one node file for each tent grid from 3 through 41. The two Python programs use only standard library arithmetic. The accompanying receipt records all bounds and the rejection of 33 deliberately altered inputs.
+\section{Complete square tent bounds}
+
+Each entry bounds $P(0)/N^2$ for the eroded support in (2). For $N=2$ the value is exact. All other entries are rounded upward to twelve decimal places. The largest occurs at $N=11$.
+\begin{table}[htbp]\centering\small\caption{Square tent certificates for every grid in Theorem 1.}\begin{tabular}{rrrr}\toprule
+$N$ & Upper bound & $N$ & Upper bound\\\midrule
+2 & 0.250000000000 & 22 & 0.819989343302\\
+3 & 0.619047619048 & 23 & 0.808264704876\\
+4 & 0.500000000001 & 24 & 0.804908366894\\
+5 & 0.783022774255 & 25 & 0.816105990170\\
+6 & 0.744494852913 & 26 & 0.821680106454\\
+7 & 0.722097835955 & 27 & 0.824394495933\\
+8 & 0.810973530295 & 28 & 0.814275190479\\
+9 & 0.783141138764 & 29 & 0.819130816557\\
+10 & 0.779055916869 & 30 & 0.823469673058\\
+11 & 0.828292809905 & 31 & 0.813195017417\\
+12 & 0.805412810053 & 32 & 0.827379323419\\
+13 & 0.785023632983 & 33 & 0.819599624422\\
+14 & 0.769176891372 & 34 & 0.821425987492\\
+15 & 0.807713208365 & 35 & 0.825057853885\\
+16 & 0.787633543876 & 36 & 0.816392629603\\
+17 & 0.814540114139 & 37 & 0.818685948086\\
+18 & 0.805975445455 & 38 & 0.822542153739\\
+19 & 0.789808125352 & 39 & 0.822572987622\\
+20 & 0.810574976390 & 40 & 0.827067948171\\
+21 & 0.805215523117 & 41 & 0.820923194666\\
+\bottomrule\end{tabular}\end{table}
+
+The restriction to the eroded support is essential. Samples of an arbitrary admissible function may occupy the larger set $E_N$ in (5), so these bounds do not apply to the unrestricted problem.
+\end{document}
